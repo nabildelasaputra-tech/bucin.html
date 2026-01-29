@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Surat Bucin Untuk Sayang</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #FFC0CB; /* pink lucu */
+    overflow: hidden;
+  }
+
+  /* Halaman */
+  #page1, #page2, #page3 {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    top: 0; left: 0;
+  }
+  #page2, #page3 { display: none; }
+
+  .surat {
+    background-color: #fff0f5;
+    padding: 30px 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    text-align: center;
+    font-size: 24px;
+  }
+
+  /* Gambar kucing */
+  .cat-image {
+    max-width: 80%;
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  }
+
+  /* Pesan bucin */
+  .message {
+    font-size: 24px;
+    color: #800000;
+    margin: 10px 0;
+    opacity: 0;
+    transition: opacity 1s;
+    text-align: center;
+  }
+
+  /* Balon love */
+  .balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 60px;
+    height: 80px;
+    background-color: #FF69B4;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s;
+    font-size: 28px;
+  }
+
+  /* Tulisan Semangat saat balon pecah */
+  .balloon-text {
+    position: absolute;
+    color: #800000;
+    font-size: 22px;
+    font-weight: bold; /* tebal */
+    max-width: 150px; /* tidak menutupi layar */
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- Musik Latar -->
+<audio id="bgMusic" src="lagu.mp3" autoplay loop></audio>
+
+<!-- Halaman 1 -->
+<div id="page1">
+  <div class="surat" onclick="nextPage(2)">
+    Klik surat ini 💌
+  </div>
+</div>
+
+<!-- Halaman 2 -->
+<div id="page2">
+  <img id="cat" src="kucing.jpg" alt="Kucing Lucu" class="cat-image">
+  <div class="message">hai sayang...</div>
+  <div class="message">aku tau kamu lagi sedih, karna kucing kamu hilang</div>
+  <div class="message">kamu yang sabar yaaa sayang ku</div>
+  <div class="message">ga boleh sedih, walaupun dia ninggalin kamu, tapi aku ga bakal ninggalin kamu</div>
+  <div class="message">kan aku sayang kamuuu</div>
+  <div class="message">i love you forever sayang ku</div>
+</div>
+
+<!-- Halaman 3 -->
+<div id="page3">
+  <div style="position:absolute; top:10px; font-size:24px; color:#800000;">Pecahkan balon love nya ❤️</div>
+</div>
+
+<script>
+function nextPage(pageNum) {
+  document.getElementById('page1').style.display = 'none';
+  document.getElementById('page2').style.display = 'flex';
+  if(pageNum === 2) showMessages();
+}
+
+function showMessages() {
+  const messages = document.querySelectorAll('#page2 .message');
+  let delay = 0;
+  messages.forEach(msg => {
+    setTimeout(() => { 
+      msg.style.opacity = 1;
+    }, delay);
+    delay += 1500;
+  });
+  setTimeout(() => { showBalloonsPage(); }, delay + 1000);
+}
+
+function showBalloonsPage() {
+  document.getElementById('page2').style.display = 'none';
+  document.getElementById('page3').style.display = 'flex';
+  
+  const page3 = document.getElementById('page3');
+  const colors = ['#FF69B4','#FF1493','#FFB6C1','#FF69B4','#FF1493','#FFB6C1','#FF69B4','#FF1493','#FFB6C1','#FF69B4'];
+  
+  for(let i=0;i<10;i++){
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.left = (5 + i*9) + '%';
+    balloon.style.backgroundColor = colors[i];
+    balloon.innerText = '💖';
+    page3.appendChild(balloon);
+    animateBalloon(balloon);
+    
+    balloon.onclick = () => {
+      // hapus balon
+      balloon.remove();
+
+      // buat tulisan semangat di posisi balon saat dipecah
+      const msg = document.createElement('div');
+      msg.className = 'balloon-text';
+      const rect = balloon.getBoundingClientRect();
+      msg.style.top = rect.top + 'px';
+      msg.style.left = rect.left + 'px';
+      msg.innerText = 'Semangat sayang! 💌';
+      page3.appendChild(msg);
+
+      setTimeout(()=>msg.remove(),2000);
+    }
+  }
+}
+
+function animateBalloon(balloon){
+  let bottom = -100;
+  function move(){
+    bottom += 1;
+    balloon.style.bottom = bottom + 'px';
+    if(bottom < window.innerHeight + 100) requestAnimationFrame(move);
+  }
+  move();
+}
+</script>
+
+</body>
+</html>
